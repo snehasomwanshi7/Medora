@@ -1,0 +1,94 @@
+# ============================================================
+# Docker Compose — Local Development & Testing
+# ============================================================
+# Usage:
+#   docker-compose up --build        (start all services)
+#   docker-compose down -v           (stop & remove volumes)
+# ============================================================
+
+services:
+  # ---- PostgreSQL Database ----
+  db:
+    image: postgres:16-alpine
+    container_name: medora-db
+    environment:
+      POSTGRES_USER: medoraplatform
+      POSTGRES_PASSWORD: dev_secret_123
+      POSTGRES_DB: medora_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - medora_pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medoraplatform -d medora_platform && PGPASSWORD=dev_secret_123 psql -h 127.0.0.1 -U medoraplatform -d medora_platform -c 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ---- Python Backend (Django + DRF + Gunicorn) ----
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medora-backend
+    # Override CMD for dev: use --reload for live-reloading
+    command:
+      - gunicorn
+      - core.wsgi:application
+      - --bind
+      - "0.0.0.0:8000"
+      - --reload
+      - --log-level
+      - debug
+    environment:
+      DATABASE_URL: postgresql://medoraplatform:dev_secret_123@db:5432/medora_platform
+      DB_POOL_MIN: "5"
+      DB_POOL_MAX: "20"
+      CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+      LOG_LEVEL: debug
+    ports:
+      - "8000:8000"
+    volumes:
+      # Live-reload: mount Django source code
+      - ./backend/core:/app/core
+      - ./backend/accounts:/app/accounts
+      - ./backend/doctors:/app/doctors
+      - ./backend/appointments:/app/appointments
+      - ./backend/compliance:/app/compliance
+      - ./backend/notifications:/app/notifications
+      - ./backend/services:/app/services
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ---- React Frontend (Dev Server) ----
+  frontend:
+    image: cgr.dev/chainguard/node:latest-dev
+    container_name: medora-frontend
+    user: "0"
+    working_dir: /app
+    entrypoint: ["sh", "-c", "npm install && npm start"]
+    environment:
+      REACT_APP_API_URL: http://localhost:8000
+      REACT_APP_GOOGLE_MAPS_API_KEY: "${GOOGLE_MAPS_API_KEY:-}"
+      CHOKIDAR_USEPOLLING: "true"
+      WATCHPACK_POLLING: "true"
+      WDS_SOCKET_PORT: "3000"
+      CI: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    depends_on:
+      - backend
+    restart: unless-stopped
+    stdin_open: true
+
+volumes:
+  medora_pgdata:
+    driver: local
+  frontend_node_modules:
+    driver: local
