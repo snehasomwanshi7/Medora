@@ -1,0 +1,625 @@
+/* ========================================================
+   Doctor Dashboard Styling
+   ======================================================== */
+
+.doc-dashboard {
+  min-height: calc(100vh - 80px);
+  background: var(--df-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.doc-dashboard__header {
+  background: var(--df-surface);
+  border-bottom: 1px solid var(--df-border);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.doc-dashboard__role-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--df-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--df-primary-light);
+  padding: 2px 8px;
+  border-radius: var(--df-radius-full);
+  margin-bottom: 4px;
+}
+
+.doc-dashboard__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--df-text);
+  margin: 0;
+}
+
+.doc-dashboard__header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Notification Bell */
+.doc-dashboard__notif-wrapper {
+  position: relative;
+}
+
+.doc-dashboard__notif-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--df-border);
+  background: var(--df-surface);
+  color: var(--df-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--df-transition);
+}
+.doc-dashboard__notif-btn:hover {
+  background: var(--df-surface-hover);
+  color: var(--df-primary);
+}
+
+.doc-dashboard__notif-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc-dashboard__notif-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 320px;
+  background: var(--df-surface);
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-md);
+  box-shadow: var(--df-shadow-lg);
+  z-index: 1000;
+  overflow: hidden;
+  animation: fadeInDown 0.2s ease-out;
+}
+
+.doc-dashboard__notif-header {
+  padding: 12px 16px;
+  background: var(--df-surface-hover);
+  border-bottom: 1px solid var(--df-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.doc-dashboard__notif-list {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.doc-dashboard__notif-item {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--df-border);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background var(--df-transition);
+}
+.doc-dashboard__notif-item:hover {
+  background: var(--df-primary-light);
+}
+.doc-dashboard__notif-item--read {
+  opacity: 0.6;
+}
+.doc-dashboard__notif-time {
+  font-size: 0.7rem;
+  color: var(--df-text-light);
+}
+
+/* Body */
+.doc-dashboard__body {
+  display: flex;
+  flex: 1;
+}
+
+/* Left Sidebar */
+.doc-dashboard__sidebar {
+  width: 260px;
+  background: var(--df-surface);
+  border-right: 1px solid var(--df-border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  flex-shrink: 0;
+}
+
+.doc-dashboard__nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.doc-dashboard__nav-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--df-text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0 12px 6px;
+}
+
+.doc-dashboard__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--df-radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--df-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--df-font);
+  cursor: pointer;
+  transition: all var(--df-transition);
+  text-align: left;
+  width: 100%;
+}
+
+.doc-dashboard__nav-item i {
+  font-size: 1.1rem;
+}
+
+.doc-dashboard__nav-item:hover {
+  background: var(--df-surface-hover);
+  color: var(--df-primary);
+}
+
+.doc-dashboard__nav-item--active {
+  background: var(--df-primary-light) !important;
+  color: var(--df-primary) !important;
+  font-weight: 700;
+}
+
+.doc-dashboard__badge-count {
+  margin-left: auto;
+  background: #ef4444;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--df-radius-full);
+}
+
+/* Content Area */
+.doc-dashboard__content {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+}
+
+/* Split View */
+.doc-dashboard__split-view {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* List Pane */
+.doc-dashboard__list-pane {
+  background: var(--df-surface);
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-lg);
+  box-shadow: var(--df-shadow-sm);
+  overflow: hidden;
+}
+
+.doc-dashboard__pane-header {
+  padding: 16px 20px;
+  background: var(--df-surface-hover);
+  border-bottom: 1px solid var(--df-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.doc-dashboard__pane-header h2 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--df-text);
+}
+
+.doc-dashboard__items-list {
+  max-height: calc(100vh - 280px);
+  overflow-y: auto;
+}
+
+.doc-dashboard__item-card {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--df-border);
+  cursor: pointer;
+  transition: all var(--df-transition);
+}
+.doc-dashboard__item-card:hover {
+  background: var(--df-surface-hover);
+}
+.doc-dashboard__item-card--active {
+  background: var(--df-primary-light) !important;
+  border-left: 4px solid var(--df-primary);
+}
+
+.doc-dashboard__item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.doc-dashboard__item-header strong {
+  font-size: 0.95rem;
+  color: var(--df-text);
+}
+
+.doc-dashboard__item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.78rem;
+  color: var(--df-text-muted);
+  margin-bottom: 6px;
+}
+.doc-dashboard__item-meta i {
+  margin-right: 4px;
+}
+
+.doc-dashboard__item-snippet {
+  font-size: 0.78rem;
+  color: var(--df-text-light);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Detail Pane */
+.doc-dashboard__detail-pane {
+  background: var(--df-surface);
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-lg);
+  box-shadow: var(--df-shadow-sm);
+  padding: 28px;
+}
+
+.doc-dashboard__detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--df-border);
+  padding-bottom: 18px;
+}
+
+.doc-dashboard__detail-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--df-primary);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.doc-dashboard__detail-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--df-text);
+  margin: 0 0 4px;
+}
+
+/* Status Pill */
+.doc-dashboard__status-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--df-radius-full);
+  text-transform: uppercase;
+}
+.doc-dashboard__status-pill--pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+.doc-dashboard__status-pill--confirmed,
+.doc-dashboard__status-pill--approved {
+  background: #dcfce7;
+  color: #15803d;
+}
+.doc-dashboard__status-pill--rescheduled {
+  background: #e0f2fe;
+  color: #0369a1;
+  margin-left: 6px;
+}
+.doc-dashboard__status-pill--cancelled {
+  background: #f1f5f9;
+  color: #475569;
+}
+.doc-dashboard__status-pill--rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.doc-dashboard__status-pill--hold {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+/* Calendar View */
+.doc-calendar-view {
+  background: #ffffff;
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-md);
+  padding: 20px;
+}
+
+.doc-calendar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.doc-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.doc-calendar-day-col {
+  border: 1px solid var(--df-border);
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 12px;
+  min-height: 180px;
+}
+
+.doc-calendar-day-col--today {
+  border-color: #0d9488;
+  background: #f0fdfa;
+}
+
+.doc-calendar-day-header {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #0f172a;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.doc-calendar-event {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #0d9488;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+}
+
+.doc-calendar-event:hover {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.doc-calendar-event__time {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f766e;
+}
+
+.doc-calendar-event__patient {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 4px 0;
+}
+
+/* Patient Grid */
+.doc-dashboard__patient-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--df-bg);
+  border-radius: var(--df-radius-md);
+}
+.doc-dashboard__patient-grid label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--df-text-muted);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.doc-dashboard__patient-grid p {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--df-text);
+  margin: 0;
+}
+
+/* Symptoms Box */
+.doc-dashboard__symptoms-box {
+  margin-bottom: 24px;
+}
+.doc-dashboard__symptoms-box label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--df-text);
+  margin-bottom: 8px;
+  display: block;
+}
+.doc-dashboard__symptoms-content {
+  background: var(--df-surface-hover);
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-md);
+  padding: 16px;
+  font-size: 0.88rem;
+  color: var(--df-text);
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+/* Doctor Comment */
+.doc-dashboard__comment-box {
+  margin-bottom: 24px;
+}
+.doc-dashboard__comment-box label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--df-text);
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Actions */
+.doc-dashboard__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--df-border);
+  padding-top: 20px;
+}
+
+/* Empty States */
+.doc-dashboard__empty-pane,
+.doc-dashboard__empty-detail {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--df-text-light);
+}
+.doc-dashboard__empty-pane i,
+.doc-dashboard__empty-detail i {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* Config Views */
+.doc-dashboard__config-view {
+  background: var(--df-surface);
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-lg);
+  padding: 32px;
+  box-shadow: var(--df-shadow-sm);
+  max-width: 840px;
+}
+
+.doc-dashboard__config-header {
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--df-border);
+  padding-bottom: 16px;
+}
+.doc-dashboard__config-header h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+.doc-dashboard__reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+/* Rejection Modal */
+.doc-dashboard__modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(6px);
+  padding: 20px;
+}
+
+.doc-dashboard__modal-card {
+  background: var(--df-surface);
+  border-radius: var(--df-radius-lg);
+  box-shadow: var(--df-shadow-lg);
+  width: 100%;
+  max-width: 520px;
+  overflow: hidden;
+  animation: modalSlideUp 0.25s ease-out;
+}
+
+.doc-dashboard__modal-header {
+  padding: 18px 24px;
+  background: #fef2f2;
+  border-bottom: 1px solid #fecaca;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.doc-dashboard__modal-header h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #991b1b;
+  margin: 0;
+}
+
+.doc-dashboard__modal-body {
+  padding: 24px;
+}
+.doc-dashboard__modal-body p {
+  font-size: 0.9rem;
+  color: var(--df-text);
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.doc-dashboard__modal-footer {
+  padding: 16px 24px;
+  background: var(--df-surface-hover);
+  border-top: 1px solid var(--df-border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .doc-dashboard__body {
+    flex-direction: column;
+  }
+  .doc-dashboard__sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--df-border);
+  }
+  .doc-dashboard__split-view {
+    grid-template-columns: 1fr;
+  }
+}

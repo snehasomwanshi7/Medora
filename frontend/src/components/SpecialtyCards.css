@@ -1,0 +1,109 @@
+/* ========================================================
+   SpecialtyCards — Clean Clickable Discovery Grid
+   ======================================================== */
+
+.specialty-cards {
+  max-width: 920px;
+  margin: 8px auto 40px;
+  padding: 0 12px;
+  animation: fadeInUp 0.45s ease-out;
+}
+
+.specialty-cards__header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.specialty-cards__title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--df-text);
+  margin: 0 0 6px;
+}
+
+.specialty-cards__subtitle {
+  font-size: 0.92rem;
+  color: var(--df-text-muted);
+  margin: 0;
+}
+
+.specialty-cards__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.specialty-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid var(--df-border);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  text-align: left;
+  cursor: pointer;
+  white-space: normal;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.specialty-card:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.12);
+}
+
+.specialty-card__icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.specialty-card:hover .specialty-card__icon-wrap {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.specialty-card__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.specialty-card__label {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--df-text);
+  line-height: 1.25;
+}
+
+.specialty-card__sub {
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--df-text-muted);
+  margin-top: 2px;
+}
+
+.specialty-card__arrow {
+  font-size: 0.9rem;
+  color: var(--df-text-light);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.specialty-card:hover .specialty-card__arrow {
+  color: #2563eb;
+  transform: translateX(3px);
+}

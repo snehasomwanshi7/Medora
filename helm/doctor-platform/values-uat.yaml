@@ -1,0 +1,37 @@
+# ============================================================
+# UAT environment overrides
+# ============================================================
+
+global:
+  namespace: uat
+
+frontend:
+  replicas: 2
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilization: 75
+
+backend:
+  replicas: 2
+  env:
+    uvicornWorkers: "4"
+    dbPoolMin: "10"
+    dbPoolMax: "50"
+    logLevel: "info"
+    corsOrigins: "https://uat.doctorplatform.example.com"
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 20
+    targetCPUUtilization: 65
+    targetMemoryUtilization: 75
+
+postgres:
+  storage:
+    size: 10Gi
+
+ingress:
+  enabled: true
+  host: uat.doctorplatform.example.com

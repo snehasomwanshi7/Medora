@@ -1,0 +1,504 @@
+/* ========================================================
+   Patient Dashboard Styles
+   ======================================================== */
+
+.patient-dashboard {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+.patient-dashboard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.patient-dashboard__title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--df-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.patient-dashboard__title i {
+  color: #ef4444;
+}
+
+.patient-dashboard__subtitle {
+  color: var(--df-text-muted);
+  font-size: 0.92rem;
+}
+
+.patient-dashboard__book-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--df-primary);
+  color: #ffffff !important;
+  padding: 10px 20px;
+  border-radius: var(--df-radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all var(--df-transition);
+}
+
+.patient-dashboard__book-btn:hover {
+  background: var(--df-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--df-shadow-md);
+}
+
+/* ---- Alerts ---- */
+.patient-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: var(--df-radius-sm);
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+  position: relative;
+  animation: fadeInDown 0.3s ease-out;
+}
+
+.patient-alert i {
+  font-size: 1.1rem;
+}
+
+.patient-alert__close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.patient-alert__close:hover {
+  opacity: 1;
+}
+
+.patient-alert--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.patient-alert--success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+/* ---- Tabs ---- */
+.patient-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 2px solid var(--df-border);
+  margin-bottom: 24px;
+}
+
+.patient-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--df-text-muted);
+  cursor: pointer;
+  transition: all var(--df-transition);
+}
+
+.patient-tab:hover {
+  color: var(--df-primary);
+}
+
+.patient-tab--active {
+  color: var(--df-primary);
+  border-bottom-color: var(--df-primary);
+}
+
+/* ---- Loading / Empty ---- */
+.patient-loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--df-text-muted);
+}
+
+.patient-loading p {
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+.patient-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--df-surface);
+  border: 1px dashed var(--df-border);
+  border-radius: var(--df-radius-md);
+  margin: 20px 0;
+}
+
+.patient-empty__icon i {
+  font-size: 3rem;
+  color: var(--df-text-light);
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+.patient-empty h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--df-text);
+  margin-bottom: 6px;
+}
+
+.patient-empty p {
+  color: var(--df-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+.patient-empty__action {
+  display: inline-block;
+  background: var(--df-primary-light);
+  color: var(--df-primary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 8px 18px;
+  border-radius: var(--df-radius-full);
+  text-decoration: none;
+  transition: all var(--df-transition);
+}
+
+.patient-empty__action:hover {
+  background: var(--df-primary);
+  color: #fff;
+}
+
+/* ---- Appointment Grid ---- */
+.patient-appointments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 20px;
+}
+
+.patient-appt-card {
+  background: var(--df-surface);
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-md);
+  box-shadow: var(--df-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--df-transition);
+  overflow: hidden;
+}
+
+.patient-appt-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--df-shadow-md);
+}
+
+.patient-appt-card--confirmed,
+.patient-appt-card--approved {
+  border-left: 4px solid var(--df-success);
+}
+
+.patient-appt-card--pending {
+  border-left: 4px solid var(--df-warning);
+}
+
+.patient-appt-card--rejected {
+  border-left: 4px solid #ef4444;
+}
+
+.patient-appt-card--cancelled {
+  border-left: 4px solid var(--df-text-light);
+  opacity: 0.85;
+}
+
+.patient-appt-card--hold {
+  border-left: 4px solid var(--df-accent);
+}
+
+.patient-appt-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 18px;
+  background: var(--df-surface-hover);
+  border-bottom: 1px solid var(--df-border);
+  gap: 12px;
+}
+
+.patient-appt-card__doc-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.patient-appt-card__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--df-primary-light);
+  color: var(--df-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.patient-appt-card__doc-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--df-text);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.patient-appt-card__doc-spec {
+  font-size: 0.78rem;
+  color: var(--df-primary);
+  font-weight: 600;
+}
+
+/* Status Badges */
+.patient-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--df-radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.patient-status-badge--pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.patient-status-badge--confirmed,
+.patient-status-badge--approved {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.patient-btn--reschedule {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.patient-btn--reschedule:hover {
+  background: #dbeafe;
+}
+
+.patient-resched-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.patient-resched-modal {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.patient-resched-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.patient-resched-slot-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.patient-resched-slot-btn--active {
+  background: #0d9488;
+  color: #fff;
+  border-color: #0d9488;
+}
+
+.patient-status-badge--rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.patient-status-badge--cancelled {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.patient-status-badge--hold {
+  background: #cffafe;
+  color: #155e75;
+}
+
+.patient-appt-card__body {
+  padding: 16px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.patient-appt-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--df-text-muted);
+}
+
+.patient-appt-detail i {
+  color: var(--df-text-light);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.patient-appt-detail strong {
+  color: var(--df-text);
+}
+
+.patient-appt-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  border-radius: var(--df-radius-sm);
+  background: var(--df-primary-light);
+  color: var(--df-primary);
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.patient-appt-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--df-radius-sm);
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.patient-appt-notice--comment {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.patient-appt-notice--rejected {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+/* Footer / Actions */
+.patient-appt-card__footer {
+  padding: 12px 18px;
+  background: var(--df-surface);
+  border-top: 1px solid var(--df-border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.patient-cancel-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.patient-cancel-tooltip {
+  font-size: 0.72rem;
+  color: #ef4444;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.patient-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--df-radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all var(--df-transition);
+}
+
+.patient-btn--cancel {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.patient-btn--cancel:hover:not(:disabled) {
+  background: #fecaca;
+}
+
+.patient-btn--cancel:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.patient-btn--review {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.patient-btn--review:hover {
+  background: #fde68a;
+  transform: translateY(-1px);
+}

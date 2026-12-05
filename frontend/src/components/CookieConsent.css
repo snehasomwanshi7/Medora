@@ -1,0 +1,501 @@
+/* ========================================================
+   CookieConsent — GDPR Banner & Preferences Modal
+   Medical-clean design inspired by ammd.lu
+   ======================================================== */
+
+/* ---- Overlay ---- */
+.cc-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 9998;
+  animation: ccFadeIn 0.25s ease-out;
+}
+
+/* ---- Banner ---- */
+.cc-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(248, 250, 255, 0.94) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-top: 1px solid rgba(37, 99, 235, 0.1);
+  box-shadow:
+    0 -4px 32px rgba(0, 0, 0, 0.08),
+    0 -1px 0 rgba(37, 99, 235, 0.06);
+  animation: ccSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cc-banner--with-modal {
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.cc-banner__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ---- Icon Area ---- */
+.cc-banner__icon-area {
+  flex-shrink: 0;
+}
+
+.cc-banner__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--df-primary), var(--df-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+}
+
+.cc-banner__icon i {
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+/* ---- Content ---- */
+.cc-banner__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.cc-banner__title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--df-text);
+  margin-bottom: 4px;
+  letter-spacing: -0.2px;
+}
+
+.cc-banner__text {
+  font-size: 0.84rem;
+  color: var(--df-text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---- Action Buttons ---- */
+.cc-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--df-font);
+  font-size: 0.84rem;
+  font-weight: 650;
+  padding: 9px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  letter-spacing: 0.1px;
+}
+
+.cc-btn i {
+  font-size: 0.9rem;
+}
+
+/* Accept */
+.cc-btn--accept {
+  background: linear-gradient(135deg, var(--df-primary) 0%, var(--df-accent) 100%);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(37, 99, 235, 0.3);
+}
+.cc-btn--accept:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  filter: brightness(1.06);
+}
+
+/* Refuse */
+.cc-btn--refuse {
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+.cc-btn--refuse:hover {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.12);
+}
+
+/* Preferences */
+.cc-btn--preferences {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--df-text-muted);
+  border: 1px solid var(--df-border);
+}
+.cc-btn--preferences:hover {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--df-primary);
+  border-color: rgba(37, 99, 235, 0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+/* Save */
+.cc-btn--save {
+  background: linear-gradient(135deg, var(--df-primary) 0%, var(--df-accent) 100%);
+  color: #fff;
+  padding: 10px 24px;
+  box-shadow: 0 2px 12px rgba(37, 99, 235, 0.3);
+}
+.cc-btn--save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(37, 99, 235, 0.4);
+  filter: brightness(1.06);
+}
+
+/* ========================================================
+   Preferences Modal
+   ======================================================== */
+
+.cc-modal {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  z-index: 10000;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  border-radius: 20px;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.12),
+    0 8px 24px rgba(37, 99, 235, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+  animation: ccModalIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cc-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--df-border);
+}
+
+.cc-modal__header-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--df-primary), var(--df-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cc-modal__header-icon i {
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.cc-modal__title {
+  flex: 1;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--df-text);
+  letter-spacing: -0.3px;
+}
+
+.cc-modal__close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--df-border);
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--df-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cc-modal__close:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+/* ---- Modal Body ---- */
+.cc-modal__body {
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---- Preference Card ---- */
+.cc-pref-card {
+  background: rgba(248, 250, 255, 0.6);
+  border: 1px solid var(--df-border);
+  border-radius: 14px;
+  padding: 16px;
+  transition: all 0.25s ease;
+}
+
+.cc-pref-card--locked {
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.35), rgba(207, 250, 254, 0.25));
+  border-color: rgba(37, 99, 235, 0.15);
+}
+
+.cc-pref-card--active {
+  background: linear-gradient(135deg, rgba(219, 234, 254, 0.4), rgba(207, 250, 254, 0.3));
+  border-color: rgba(37, 99, 235, 0.2);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+}
+
+.cc-pref-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.cc-pref-card__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cc-pref-icon {
+  font-size: 1rem;
+}
+
+.cc-pref-icon--functional {
+  color: var(--df-primary);
+}
+
+.cc-pref-icon--statistics {
+  color: #8b5cf6;
+}
+
+.cc-pref-icon--marketing {
+  color: #f59e0b;
+}
+
+.cc-pref-card__name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--df-text);
+}
+
+.cc-pref-card__desc {
+  font-size: 0.78rem;
+  color: var(--df-text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---- Toggle Switch ---- */
+.cc-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+}
+
+.cc-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.cc-toggle__slider {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  background: #cbd5e1;
+  border-radius: 11px;
+  transition: all 0.3s ease;
+}
+
+.cc-toggle__slider::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.cc-toggle input:checked + .cc-toggle__slider {
+  background: linear-gradient(135deg, var(--df-primary), var(--df-accent));
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.cc-toggle input:checked + .cc-toggle__slider::after {
+  transform: translateX(18px);
+}
+
+.cc-toggle--locked {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.cc-toggle__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--df-primary);
+}
+
+/* ---- Modal Footer ---- */
+.cc-modal__footer {
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--df-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cc-modal__footer-links {
+  display: flex;
+  gap: 16px;
+}
+
+.cc-modal__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--df-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.cc-modal__link:hover {
+  color: var(--df-primary);
+}
+
+.cc-modal__link i {
+  font-size: 0.82rem;
+}
+
+/* ---- Animations ---- */
+@keyframes ccSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ccFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ccModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .cc-banner__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 20px;
+    gap: 14px;
+  }
+
+  .cc-banner__actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .cc-btn {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+    padding: 9px 12px;
+    font-size: 0.82rem;
+  }
+
+  .cc-modal {
+    bottom: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 20px 20px 0 0;
+    max-height: 85vh;
+  }
+
+  .cc-modal__footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cc-modal__footer-links {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cc-btn--save {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .cc-banner__icon-area {
+    display: none;
+  }
+
+  .cc-banner__actions {
+    gap: 6px;
+  }
+}

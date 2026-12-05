@@ -1,0 +1,69 @@
+# ============================================================
+# PRODUCTION environment overrides — scaled for 10M concurrent users
+# ============================================================
+
+global:
+  namespace: production
+
+frontend:
+  replicas: 5
+  hpa:
+    enabled: true
+    minReplicas: 5
+    maxReplicas: 50
+    targetCPUUtilization: 70
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+
+backend:
+  replicas: 10
+  env:
+    uvicornWorkers: "8"
+    dbPoolMin: "50"
+    dbPoolMax: "200"
+    logLevel: "warning"
+    corsOrigins: "https://doctorplatform.example.com"
+  hpa:
+    enabled: true
+    minReplicas: 10
+    maxReplicas: 200
+    targetCPUUtilization: 60
+    targetMemoryUtilization: 70
+  pgbouncer:
+    enabled: true
+    maxClientConn: 5000
+    defaultPoolSize: 100
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 1Gi
+
+postgres:
+  storage:
+    size: 100Gi
+    storageClass: premium-rwo
+  resources:
+    requests:
+      cpu: "2"
+      memory: 4Gi
+    limits:
+      cpu: "4"
+      memory: 8Gi
+
+ingress:
+  enabled: true
+  host: doctorplatform.example.com
+  tls:
+    enabled: true
+  annotations:
+    kubernetes.io/ingress.class: gce
+    kubernetes.io/ingress.global-static-ip-name: doctor-platform-ip
+    networking.gke.io/managed-certificates: doctor-platform-cert

@@ -1,0 +1,100 @@
+# ============================================================
+# Default values for doctor-platform Helm chart.
+# Override per-environment via values-dev.yaml / values-uat.yaml / values-prd.yaml
+# ============================================================
+
+global:
+  namespace: default
+  imagePullPolicy: IfNotPresent
+
+# ---- Frontend ----
+frontend:
+  image:
+    repository: europe-docker.pkg.dev/my-project/doctor-platform/frontend
+    tag: latest
+  replicas: 2
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  service:
+    type: ClusterIP
+    port: 80
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 20
+    targetCPUUtilization: 70
+
+# ---- Backend ----
+backend:
+  image:
+    repository: europe-docker.pkg.dev/my-project/doctor-platform/backend
+    tag: latest
+  replicas: 3
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  service:
+    type: ClusterIP
+    port: 8000
+  env:
+    uvicornWorkers: "4"
+    dbPoolMin: "10"
+    dbPoolMax: "50"
+    logLevel: "info"
+    corsOrigins: "https://doctorplatform.example.com"
+  hpa:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 50
+    targetCPUUtilization: 60
+    targetMemoryUtilization: 70
+  # PgBouncer sidecar for connection pooling
+  pgbouncer:
+    enabled: true
+    image: bitnami/pgbouncer:1.22.0
+    poolMode: transaction
+    maxClientConn: 1000
+    defaultPoolSize: 50
+
+# ---- PostgreSQL ----
+postgres:
+  image:
+    repository: postgres
+    tag: "16-alpine"
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 2Gi
+  service:
+    type: ClusterIP
+    port: 5432
+  storage:
+    size: 20Gi
+    storageClass: standard
+  credentials:
+    username: docplatform
+    password: CHANGE_ME_USE_K8S_SECRET
+    database: doctor_platform
+
+# ---- Ingress ----
+ingress:
+  enabled: true
+  className: gce
+  host: doctorplatform.example.com
+  tls:
+    enabled: false
+  annotations:
+    kubernetes.io/ingress.class: gce
+    kubernetes.io/ingress.global-static-ip-name: doctor-platform-ip

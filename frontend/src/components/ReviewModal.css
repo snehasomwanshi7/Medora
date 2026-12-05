@@ -1,0 +1,227 @@
+/* ========================================================
+   Review Modal Styles
+   ======================================================== */
+
+.review-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.review-modal {
+  background: var(--df-surface);
+  border-radius: var(--df-radius-lg);
+  box-shadow: var(--df-shadow-lg);
+  width: 100%;
+  max-width: 480px;
+  animation: slideUp 0.25s ease-out;
+}
+
+.review-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--df-border);
+}
+
+.review-modal__header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--df-text);
+}
+
+.review-modal__header h2 i {
+  color: #f59e0b;
+}
+
+.review-modal__close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--df-surface-hover);
+  color: var(--df-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--df-transition);
+}
+
+.review-modal__close:hover {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.review-modal__body {
+  padding: 24px;
+}
+
+.review-modal__doctor-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--df-primary);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.review-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--df-radius-sm);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.review-alert--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+/* ---- Star Rating ---- */
+.review-stars label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--df-text-muted);
+  margin-bottom: 8px;
+}
+
+.stars-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.star-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--df-surface-hover);
+  color: var(--df-text-light);
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.star-btn:hover {
+  transform: scale(1.15);
+}
+
+.star-btn--active {
+  background: #fffbeb;
+  color: #f59e0b;
+}
+
+.star-btn--active:hover {
+  background: #fef3c7;
+}
+
+.star-label {
+  margin-left: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f59e0b;
+}
+
+/* ---- Review Text ---- */
+.review-text-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--df-text-muted);
+  margin-bottom: 6px;
+}
+
+.review-text-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--df-border);
+  border-radius: var(--df-radius-sm);
+  font-size: 0.9rem;
+  font-family: var(--df-font);
+  color: var(--df-text);
+  outline: none;
+  resize: vertical;
+  transition: all var(--df-transition);
+}
+
+.review-text-field textarea:focus {
+  border-color: var(--df-primary);
+  box-shadow: var(--df-shadow-glow);
+}
+
+.review-text-field textarea::placeholder {
+  color: var(--df-text-light);
+}
+
+/* ---- Footer ---- */
+.review-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.review-cancel-btn {
+  padding: 10px 20px;
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-sm);
+  background: transparent;
+  color: var(--df-text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: var(--df-font);
+  cursor: pointer;
+  transition: all var(--df-transition);
+}
+
+.review-cancel-btn:hover {
+  background: var(--df-surface-hover);
+}
+
+.review-submit-btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: var(--df-radius-sm);
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-family: var(--df-font);
+  cursor: pointer;
+  transition: all var(--df-transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.review-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+}
+
+.review-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

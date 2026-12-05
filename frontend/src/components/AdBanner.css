@@ -1,0 +1,164 @@
+.ad-banner {
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ad-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -5px rgba(14, 165, 233, 0.25);
+  border-color: rgba(14, 165, 233, 0.4);
+}
+
+.ad-banner__link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.ad-banner__badge {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: rgba(14, 165, 233, 0.2);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  font-size: 0.725rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.ad-banner__image-container {
+  width: 120px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #334155;
+}
+
+.ad-banner__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ad-banner__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 70px;
+}
+
+.ad-banner__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem 0;
+  color: #f8fafc;
+  line-height: 1.3;
+}
+
+.ad-banner__cta {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #38bdf8;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s ease;
+}
+
+.ad-banner:hover .ad-banner__cta {
+  color: #7dd3fc;
+}
+
+/* Home Banner Location (Full width horizontal accent) */
+.ad-banner--home-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  border-left: 4px solid #6366f1;
+}
+
+/* Search Sidebar Location (Compact) */
+.ad-banner--search-sidebar {
+  margin: 1rem 0;
+  background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+  border-left: 4px solid #10b981;
+}
+
+.ad-banner--search-sidebar .ad-banner__link {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+  gap: 0.75rem;
+}
+
+.ad-banner--search-sidebar .ad-banner__image-container {
+  width: 100%;
+  height: 130px;
+}
+
+.ad-banner--search-sidebar .ad-banner__content {
+  padding-right: 0;
+}
+
+/* Vertical Sidebars (HOME_LEFT & HOME_RIGHT Portrait Banners) */
+.ad-banner--home-left,
+.ad-banner--home-right {
+  margin: 0;
+  height: 100%;
+  min-height: 480px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ad-banner--home-left {
+  background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+  border-top: 4px solid #6366f1;
+}
+
+.ad-banner--home-right {
+  background: linear-gradient(180deg, #0f172a 0%, #064e3b 100%);
+  border-top: 4px solid #10b981;
+}
+
+.ad-banner--home-left .ad-banner__link,
+.ad-banner--home-right .ad-banner__link {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+  gap: 1rem;
+  height: 100%;
+}
+
+.ad-banner--home-left .ad-banner__image-container,
+.ad-banner--home-right .ad-banner__image-container {
+  width: 100%;
+  height: 200px;
+}
+
+.ad-banner--home-left .ad-banner__content,
+.ad-banner--home-right .ad-banner__content {
+  padding-right: 0;
+  margin-top: 0.5rem;
+}
+
+.ad-banner--home-left .ad-banner__title,
+.ad-banner--home-right .ad-banner__title {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}

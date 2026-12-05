@@ -1,0 +1,352 @@
+/* ========================================================
+   ClinicMapModal — Full-Screen Clinic Map Overlay
+   ======================================================== */
+
+.clinic-map-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.clinic-map-modal {
+  width: min(1160px, 100%);
+  height: min(86vh, 780px);
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  border: 1px solid #e2e8f0;
+}
+
+.clinic-map-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--df-border);
+}
+
+.clinic-map-modal__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.clinic-map-modal__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.clinic-map-modal__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--df-text);
+}
+
+.clinic-map-modal__subtitle {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: var(--df-text-muted);
+}
+
+.clinic-map-modal__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: var(--df-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.clinic-map-modal__close:hover {
+  background: #e2e8f0;
+}
+
+.clinic-map-modal__body {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+.clinic-map-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #e8f1fa;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+.clinic-map-canvas--dragging {
+  cursor: grabbing;
+}
+
+.clinic-map-tiles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.clinic-map-tile {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  display: block;
+}
+
+/* User current GPS location marker */
+.clinic-map-user-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  pointer-events: none;
+}
+.clinic-map-user-marker__dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.55);
+}
+.clinic-map-user-marker__pulse {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.25);
+  animation: mapPulse 2s ease-out infinite;
+}
+@keyframes mapPulse {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Clickable Clinic Price + Distance Pin */
+.clinic-map-pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px !important;
+  border-radius: 9999px !important;
+  background: #ffffff;
+  color: var(--df-text);
+  border: 1.5px solid #cbd5e1 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.clinic-map-pin:hover,
+.clinic-map-pin--active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #1d4ed8 !important;
+  z-index: 20;
+  transform: translate(-50%, -100%) scale(1.06);
+}
+.clinic-map-pin__dist {
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* Map Controls */
+.clinic-map-controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.clinic-map-ctrl-btn {
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  margin-left: 0 !important;
+  border-radius: 10px !important;
+  background: #ffffff;
+  color: var(--df-text);
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+}
+.clinic-map-ctrl-btn:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.clinic-map-loading {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 8px 14px;
+  border-radius: 9999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Summary Floating Card */
+.clinic-map-summary-card {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: min(390px, calc(100% - 40px));
+  z-index: 30;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+  border: 1px solid #e2e8f0;
+}
+
+.clinic-map-summary-card__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: #f1f5f9;
+  color: var(--df-text-muted);
+}
+
+.clinic-map-summary-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 28px;
+}
+
+.clinic-map-summary-card__spec {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #2563eb;
+}
+
+.clinic-map-summary-card__name {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--df-text);
+}
+
+.clinic-map-summary-card__fee {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--df-text);
+  white-space: nowrap;
+}
+
+.clinic-map-summary-card__addr {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0 14px;
+  font-size: 0.84rem;
+  color: var(--df-text-muted);
+}
+
+.clinic-map-summary-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.clinic-map-summary-card__badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clinic-map-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.clinic-map-badge--dist {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+.clinic-map-badge--rating {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.clinic-map-summary-card__cta {
+  padding: 10px 20px !important;
+  border-radius: 9999px !important;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.clinic-map-summary-card__cta:hover {
+  background: #1d4ed8;
+}
+
+.clinic-map-attribution {
+  position: absolute;
+  bottom: 6px;
+  right: 10px;
+  z-index: 15;
+  font-size: 0.7rem;
+  color: #475569;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+  .clinic-map-modal-backdrop {
+    padding: 0;
+  }
+  .clinic-map-modal {
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+  }
+}

@@ -1,0 +1,52 @@
+# ============================================================
+# DEV environment overrides
+# ============================================================
+
+global:
+  namespace: dev
+
+frontend:
+  replicas: 1
+  hpa:
+    enabled: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+backend:
+  replicas: 1
+  env:
+    uvicornWorkers: "2"
+    dbPoolMin: "5"
+    dbPoolMax: "20"
+    logLevel: "debug"
+    corsOrigins: "http://localhost:3000"
+  hpa:
+    enabled: false
+  pgbouncer:
+    enabled: false
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+postgres:
+  storage:
+    size: 5Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+ingress:
+  enabled: false

@@ -1,5 +1,5 @@
 # ============================================================
-# Docker Compose — Local Development setup & Testing
+# Docker Compose — Local Development & Testing
 # ============================================================
 # Usage:
 #   docker-compose up --build        (start all services)

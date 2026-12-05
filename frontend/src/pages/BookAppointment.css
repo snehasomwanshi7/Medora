@@ -1,0 +1,450 @@
+/* ========================================================
+   BookAppointment Page Styling
+   ======================================================== */
+
+.book-page {
+  padding: 32px 24px 64px;
+  background: var(--df-bg);
+  min-height: calc(100vh - 80px);
+}
+
+.book-page__container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Nav */
+.book-page__nav {
+  margin-bottom: 20px;
+}
+.book-page__back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--df-border);
+  color: var(--df-text-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--df-radius-sm);
+  cursor: pointer;
+  transition: all var(--df-transition);
+}
+.book-page__back-btn:hover {
+  background: var(--df-surface);
+  color: var(--df-primary);
+  border-color: var(--df-primary-light);
+}
+
+/* Doctor Summary Card */
+.book-page__doctor-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: var(--df-surface);
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-lg);
+  padding: 24px;
+  box-shadow: var(--df-shadow-sm);
+  margin-bottom: 28px;
+}
+
+.book-page__avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--df-radius-md);
+  background: linear-gradient(135deg, var(--df-primary), var(--df-accent));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.book-page__doctor-info {
+  flex: 1;
+}
+
+.book-page__doctor-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.book-page__doctor-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--df-text);
+  margin: 0;
+}
+
+.book-page__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  padding: 4px 10px;
+  border-radius: var(--df-radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.book-page__badge i {
+  color: #f59e0b;
+}
+
+.book-page__spec {
+  color: var(--df-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.book-page__hospital {
+  color: var(--df-text-muted);
+  font-size: 0.88rem;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.book-page__doctor-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.85rem;
+  color: var(--df-text-muted);
+  border-top: 1px solid var(--df-border);
+  padding-top: 12px;
+}
+.book-page__doctor-meta i {
+  color: var(--df-primary);
+  margin-right: 4px;
+}
+
+/* Calendar Section */
+.book-page__calendar-section {
+  background: var(--df-surface);
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-lg);
+  padding: 28px;
+  box-shadow: var(--df-shadow-sm);
+  margin-bottom: 28px;
+}
+
+.book-page__section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.book-page__section-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--df-text);
+  margin: 0 0 4px;
+}
+
+.book-page__section-subtitle {
+  font-size: 0.86rem;
+  color: var(--df-text-muted);
+  margin: 0;
+}
+
+/* Week Controls */
+.book-page__week-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--df-bg);
+  padding: 4px;
+  border-radius: var(--df-radius-sm);
+}
+
+.book-page__week-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #fff;
+  border-radius: 4px;
+  color: var(--df-text-muted);
+  cursor: pointer;
+  transition: all var(--df-transition);
+}
+.book-page__week-btn:hover {
+  color: var(--df-primary);
+}
+
+.book-page__today-btn {
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: var(--df-primary);
+  cursor: pointer;
+}
+
+/* Date Strip */
+.book-page__date-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.book-page__date-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px;
+  border: 1.5px solid var(--df-border);
+  border-radius: var(--df-radius-md);
+  background: var(--df-surface);
+  cursor: pointer;
+  transition: all var(--df-transition);
+}
+
+.book-page__date-btn:hover:not(.book-page__date-btn--past) {
+  border-color: var(--df-primary);
+  background: var(--df-primary-light);
+}
+
+.book-page__date-btn--active {
+  background: var(--df-primary) !important;
+  border-color: var(--df-primary) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.book-page__date-btn--active .book-page__date-day,
+.book-page__date-btn--active .book-page__date-num,
+.book-page__date-btn--active .book-page__date-month {
+  color: #fff !important;
+}
+
+.book-page__date-day {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--df-text-muted);
+}
+.book-page__date-num {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--df-text);
+  margin: 2px 0;
+}
+.book-page__date-month {
+  font-size: 0.7rem;
+  color: var(--df-text-light);
+}
+
+.book-page__date-btn--past {
+  opacity: 0.5;
+  background: var(--df-bg);
+  cursor: not-allowed;
+}
+
+/* Slots View */
+.book-page__slots-container {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.book-page__shift-block {
+  background: var(--df-surface-hover);
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-md);
+  padding: 20px;
+}
+
+.book-page__shift-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.book-page__shift-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--df-text);
+  margin: 0;
+}
+.book-page__shift-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: #dcfce7;
+  color: #15803d;
+  padding: 2px 8px;
+  border-radius: var(--df-radius-full);
+}
+
+.book-page__slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.book-page__slot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 10px;
+  border-radius: var(--df-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: var(--df-font);
+  cursor: pointer;
+  transition: all var(--df-transition);
+  border: 1.5px solid transparent;
+}
+
+.book-page__slot-btn--available {
+  background: #fff;
+  border-color: #93c5fd;
+  color: var(--df-primary);
+  box-shadow: var(--df-shadow-sm);
+}
+.book-page__slot-btn--available:hover {
+  background: var(--df-primary);
+  color: #fff;
+  border-color: var(--df-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.book-page__slot-btn--disabled {
+  background: var(--df-bg);
+  border-color: var(--df-border);
+  color: var(--df-text-light);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.book-page__slot-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Closed State */
+.book-page__closed-state {
+  text-align: center;
+  padding: 48px 24px;
+  background: var(--df-surface-hover);
+  border: 1.5px dashed var(--df-border);
+  border-radius: var(--df-radius-md);
+}
+.book-page__closed-icon {
+  font-size: 2.2rem;
+  color: #f59e0b;
+  margin-bottom: 12px;
+}
+.book-page__closed-state h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--df-text);
+  margin-bottom: 8px;
+}
+.book-page__closed-state p {
+  font-size: 0.88rem;
+  color: var(--df-text-muted);
+  max-width: 500px;
+  margin: 0 auto 6px;
+}
+
+/* Details Grid */
+.book-page__details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.book-page__info-card {
+  background: var(--df-surface);
+  border: 1px solid var(--df-border);
+  border-radius: var(--df-radius-lg);
+  padding: 24px;
+  box-shadow: var(--df-shadow-sm);
+}
+
+.book-page__info-card h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--df-text);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.book-page__info-card h3 i {
+  color: var(--df-primary);
+}
+
+.book-page__info-card p {
+  font-size: 0.86rem;
+  color: var(--df-text-muted);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* Reviews List */
+.book-page__reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.book-page__review-item {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--df-border);
+}
+.book-page__review-item:last-child {
+  border-bottom: none;
+}
+.book-page__review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+}
+.book-page__stars i {
+  color: #f59e0b;
+  font-size: 0.72rem;
+  margin-left: 2px;
+}
+.book-page__review-text {
+  font-style: italic;
+  font-size: 0.82rem !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 768px) {
+  .book-page__date-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .book-page__details-grid {
+    grid-template-columns: 1fr;
+  }
+}

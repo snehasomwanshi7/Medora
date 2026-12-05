@@ -1,0 +1,380 @@
+/* ========================================================
+   DirectionsModal — Google Maps Routing Modal
+   ======================================================== */
+
+/* Overlay */
+.directions-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: overlayFadeIn 0.25s ease-out;
+  padding: 24px;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Modal Card */
+.directions-modal {
+  background: var(--df-surface);
+  border-radius: var(--df-radius-lg);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: modalSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+.directions-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px 24px 0;
+  gap: 16px;
+}
+
+.directions-modal__header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.directions-modal__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--df-text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.directions-modal__title i {
+  color: var(--df-primary);
+  font-size: 1.15rem;
+}
+
+.directions-modal__subtitle {
+  font-size: 0.84rem;
+  color: var(--df-text-muted);
+  margin: 4px 0 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.directions-modal__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--df-radius-sm);
+  background: var(--df-bg);
+  color: var(--df-text-muted);
+  cursor: pointer;
+  transition: all var(--df-transition);
+  flex-shrink: 0;
+}
+.directions-modal__close:hover {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+/* API Key Warning */
+.directions-modal__api-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 16px 24px 0;
+  padding: 14px 16px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: var(--df-radius-sm);
+  font-size: 0.84rem;
+  color: #92400e;
+  line-height: 1.5;
+}
+.directions-modal__api-warning i {
+  font-size: 1.1rem;
+  color: #f59e0b;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.directions-modal__api-warning strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.86rem;
+}
+.directions-modal__api-warning p {
+  margin: 0;
+}
+.directions-modal__api-warning code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.78rem;
+}
+
+/* Inputs Section */
+.directions-modal__inputs {
+  padding: 20px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.directions-modal__field {
+  position: relative;
+}
+
+.directions-modal__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--df-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+/* Color dots */
+.directions-modal__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.directions-modal__dot--origin {
+  background: var(--df-primary);
+  box-shadow: 0 0 0 3px var(--df-primary-glow);
+}
+.directions-modal__dot--destination {
+  background: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.directions-modal__input-wrapper {
+  position: relative;
+}
+
+.directions-modal__input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--df-border);
+  border-radius: var(--df-radius-sm);
+  font-size: 0.9rem;
+  font-family: var(--df-font);
+  color: var(--df-text);
+  background: var(--df-surface);
+  transition: border-color var(--df-transition), box-shadow var(--df-transition);
+}
+.directions-modal__input:focus {
+  outline: none;
+  border-color: var(--df-primary);
+  box-shadow: 0 0 0 3px var(--df-primary-glow);
+}
+.directions-modal__input::placeholder {
+  color: var(--df-text-light);
+}
+.directions-modal__input--readonly {
+  background: var(--df-bg);
+  color: var(--df-text-muted);
+  cursor: default;
+}
+
+.directions-modal__input-spinner {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--df-primary);
+}
+
+/* Current Location Dropdown */
+.directions-modal__location-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--df-surface);
+  border: 1.5px solid var(--df-border);
+  border-radius: var(--df-radius-sm);
+  box-shadow: var(--df-shadow-md);
+  z-index: 10;
+  padding: 4px;
+  animation: dropdownFadeIn 0.15s ease-out;
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.directions-modal__location-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--df-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  font-family: var(--df-font);
+  cursor: pointer;
+  transition: background var(--df-transition);
+}
+.directions-modal__location-option:hover {
+  background: var(--df-primary-light);
+}
+.directions-modal__location-option i {
+  font-size: 1.05rem;
+}
+
+/* Route Button */
+.directions-modal__route-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--df-primary), var(--df-primary-hover));
+  color: #fff;
+  border: none;
+  border-radius: var(--df-radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-family: var(--df-font);
+  cursor: pointer;
+  transition: transform var(--df-transition), box-shadow var(--df-transition), opacity var(--df-transition);
+}
+.directions-modal__route-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+}
+.directions-modal__route-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.directions-modal__route-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Error */
+.directions-modal__error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 24px 0;
+  padding: 10px 14px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--df-radius-sm);
+  color: #991b1b;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+.directions-modal__error i {
+  color: #ef4444;
+  flex-shrink: 0;
+}
+
+/* Route Info Chips */
+.directions-modal__route-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 24px 0;
+}
+
+.directions-modal__route-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--df-primary-light);
+  color: var(--df-primary);
+  border-radius: var(--df-radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.directions-modal__route-chip i {
+  font-size: 0.88rem;
+}
+
+/* Map Container */
+.directions-modal__map-container {
+  margin: 16px 24px 24px;
+  height: 320px;
+  border-radius: var(--df-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--df-border);
+  background: var(--df-bg);
+}
+
+/* Map Placeholder */
+.directions-modal__map-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--df-text-light);
+}
+.directions-modal__map-placeholder i {
+  font-size: 2.5rem;
+  opacity: 0.4;
+}
+.directions-modal__map-placeholder p {
+  font-size: 0.86rem;
+  margin: 0;
+  text-align: center;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  .directions-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+  .directions-modal {
+    max-height: 95vh;
+    border-radius: var(--df-radius-lg) var(--df-radius-lg) 0 0;
+  }
+  .directions-modal__map-container {
+    height: 240px;
+  }
+  .directions-modal__route-info {
+    flex-wrap: wrap;
+  }
+}

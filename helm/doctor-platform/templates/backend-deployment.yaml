@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    app: backend
+    {{- include "doctor-platform.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.backend.replicas }}
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        # ---- Main Backend Container ----
+        - name: backend
+          image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
+          imagePullPolicy: {{ .Values.global.imagePullPolicy }}
+          ports:
+            - containerPort: 8000
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: {{ include "doctor-platform.fullname" . }}-config
+            - secretRef:
+                name: {{ include "doctor-platform.fullname" . }}-secret
+          {{- if .Values.backend.pgbouncer.enabled }}
+          env:
+            # Override DATABASE_URL to point to PgBouncer sidecar
+            - name: DATABASE_URL
+              value: "postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@127.0.0.1:6432/{{ .Values.postgres.credentials.database }}"
+          {{- end }}
+          resources:
+            {{- toYaml .Values.backend.resources | nindent 12 }}
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+
+        {{- if .Values.backend.pgbouncer.enabled }}
+        # ---- PgBouncer Sidecar (Connection Pooling) ----
+        - name: pgbouncer
+          image: {{ .Values.backend.pgbouncer.image }}
+          ports:
+            - containerPort: 6432
+              protocol: TCP
+          env:
+            - name: PGBOUNCER_DATABASE
+              value: {{ .Values.postgres.credentials.database | quote }}
+            - name: POSTGRESQL_HOST
+              value: "postgres-service"
+            - name: POSTGRESQL_PORT
+              value: {{ .Values.postgres.service.port | quote }}
+            - name: POSTGRESQL_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "doctor-platform.fullname" . }}-secret
+                  key: POSTGRES_USER
+            - name: POSTGRESQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "doctor-platform.fullname" . }}-secret
+                  key: POSTGRES_PASSWORD
+            - name: PGBOUNCER_POOL_MODE
+              value: {{ .Values.backend.pgbouncer.poolMode | quote }}
+            - name: PGBOUNCER_MAX_CLIENT_CONN
+              value: {{ .Values.backend.pgbouncer.maxClientConn | quote }}
+            - name: PGBOUNCER_DEFAULT_POOL_SIZE
+              value: {{ .Values.backend.pgbouncer.defaultPoolSize | quote }}
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          livenessProbe:
+            tcpSocket:
+              port: 6432
+            initialDelaySeconds: 10
+            periodSeconds: 30
+        {{- end }}

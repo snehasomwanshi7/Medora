@@ -1,0 +1,96 @@
+/* ========================================================
+   DoctorList
+   ======================================================== */
+
+.doctor-list {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+}
+
+.doctor-list__header {
+  margin-bottom: 16px;
+}
+
+.doctor-list__count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--df-text-muted);
+  font-weight: 500;
+}
+.doctor-list__count i {
+  color: var(--df-primary);
+}
+
+.doctor-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Loading */
+.doctor-list__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  gap: 16px;
+}
+.doctor-list__loading-text {
+  font-size: 0.9rem;
+  color: var(--df-text-muted);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Empty State */
+.doctor-list__empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.doctor-list__empty-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--df-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.doctor-list__empty-icon i {
+  font-size: 2rem;
+  color: var(--df-primary);
+}
+.doctor-list__empty-icon--noresults {
+  background: #fef3c7;
+}
+.doctor-list__empty-icon--noresults i {
+  color: var(--df-warning);
+}
+
+.doctor-list__empty-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--df-text);
+  margin-bottom: 8px;
+}
+
+.doctor-list__empty-text {
+  font-size: 0.9rem;
+  color: var(--df-text-muted);
+  max-width: 400px;
+  line-height: 1.6;
+}
